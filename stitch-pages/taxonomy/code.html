@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=DM+Serif+Display:ital@0;1&amp;family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fff7f9",
+                        "tertiary": "#000000",
+                        "on-tertiary-fixed-variant": "#3a4952",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#332f32",
+                        "on-primary-container": "#a1769a",
+                        "secondary-container": "#d7bafe",
+                        "secondary": "#6c538f",
+                        "on-tertiary-fixed": "#0f1d26",
+                        "on-tertiary-container": "#778690",
+                        "on-primary-fixed-variant": "#5f3a5a",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#2f0f2d",
+                        "surface": "#fff7f9",
+                        "background": "#fff7f9",
+                        "primary": "#000000",
+                        "on-secondary-container": "#5f4782",
+                        "surface-variant": "#e9e0e3",
+                        "tertiary-container": "#0f1d26",
+                        "surface-tint": "#795273",
+                        "tertiary-fixed": "#d5e5f0",
+                        "surface-dim": "#e0d8db",
+                        "on-surface-variant": "#4e444b",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#533b75",
+                        "inverse-primary": "#e8b8de",
+                        "tertiary-fixed-dim": "#b9c9d4",
+                        "surface-container-high": "#efe6e9",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#faf1f4",
+                        "outline-variant": "#d1c3cb",
+                        "inverse-on-surface": "#f7eef2",
+                        "surface-container-highest": "#e9e0e3",
+                        "secondary-fixed": "#eddcff",
+                        "on-surface": "#1e1a1d",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#2f0f2d",
+                        "secondary-fixed-dim": "#d7bafe",
+                        "on-secondary-fixed": "#260c47",
+                        "primary-fixed": "#ffd7f5",
+                        "surface-container": "#f4ecef",
+                        "on-error": "#ffffff",
+                        "outline": "#7f747b",
+                        "on-background": "#1e1a1d",
+                        "primary-fixed-dim": "#e8b8de"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar_width": "360px",
+                        "section_padding": "32px",
+                        "base": "8px",
+                        "max_content_width": "1200px",
+                        "container_margin": "auto",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "h3": ["DM Sans"],
+                        "body-sm": ["DM Sans"],
+                        "mono-label": ["DM Mono"],
+                        "h1": ["DM Serif Display"],
+                        "h2": ["DM Serif Display"],
+                        "display-lg": ["DM Serif Display"],
+                        "body-rt": ["DM Sans"],
+                        "mono-marks": ["DM Mono"]
+                    },
+                    "fontSize": {
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "mono-label": ["13px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                        "body-rt": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "mono-marks": ["15px", {"lineHeight": "1.0", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .canvas-paper {
+            box-shadow: 0 4px 20px -2px rgba(25, 0, 25, 0.05);
+            min-height: 297mm;
+        }
+        .difficulty-track {
+            background: #e9e0e3;
+            height: 4px;
+            border-radius: 2px;
+        }
+        .difficulty-fill {
+            height: 100%;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-rt overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 py-4 h-16 sticky top-0 z-50 bg-[#fdfbf7] dark:bg-slate-950 border-b border-[#dfb6b2] font-['DM_Sans'] text-sm tracking-tight">
+<div class="flex items-center gap-8">
+<span class="font-['DM_Serif_Display'] text-2xl font-black text-[#190019] dark:text-white">PaperGen</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-500 hover:text-[#190019] transition-colors" href="#">Dashboard</a>
+<a class="text-slate-500 hover:text-[#190019] transition-colors" href="#">Library</a>
+<a class="text-[#190019] font-bold border-b-2 border-[#190019]" href="#">Taxonomy</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="content_copy">content_copy</span>
+</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+<button class="ml-2 px-4 py-2 bg-primary-container text-white rounded font-bold hover:opacity-80 transition-opacity">
+                Export PDF
+            </button>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-[#dfb6b2]" data-alt="A professional headshot of a mature university administrator with silver-streaked hair, wearing a charcoal grey suit. The background is a blurred, scholarly library setting with warm, ambient lighting. The visual style is crisp and editorial, fitting a high-end academic management software interface with a light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQnUW8GZpgdWhvr4tazyrEef-gTDuSBTpY1tkq62Nb_EH-hgv5XqWiVVXi9pnVPGm3Ie5XUCI-jJawCxN4Oe7S9vaBRtLfwnJsXmMuyRzhDtILS8ET5UxxlgFEMFGkkX6HTAPkO3h9rUFp9MX5BccF6sSNw3Fwn-1ibATfximAOiAamkSqyvol9qgEXQiupfLnCibBBHlCk7WaXbD249sXJPDTO-_yd5aOHxUy1UEo-HnGpQAC6EC9kYpvWNXJqne-3hY7IYd7s6s"/>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-screen fixed left-0 top-0 z-40 overflow-y-auto bg-[#190019] w-[360px] border-r-4 border-[#dfb6b2] shadow-2xl">
+<div class="p-8">
+<div class="mb-12">
+<h2 class="font-['DM_Serif_Display'] text-white text-3xl mb-1">Configuration</h2>
+<p class="font-['DM_Mono'] text-xs uppercase tracking-widest text-[#dfb6b2]">AI Framework</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-6 py-4 text-slate-400 hover:text-white hover:bg-[#250025] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+<span class="font-['DM_Mono'] text-xs uppercase tracking-widest">Security</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 text-slate-400 hover:text-white hover:bg-[#250025] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-['DM_Mono'] text-xs uppercase tracking-widest">Setup</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 text-slate-400 hover:text-white hover:bg-[#250025] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="segment">segment</span>
+<span class="font-['DM_Mono'] text-xs uppercase tracking-widest">Sections</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 bg-[#2d0a2d] text-[#dfb6b2] border-l-4 border-[#dfb6b2] translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-['DM_Mono'] text-xs uppercase tracking-widest font-bold">Taxonomy</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 text-slate-400 hover:text-white hover:bg-[#250025] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-['DM_Mono'] text-xs uppercase tracking-widest">Syllabus</span>
+</a>
+</nav>
+<div class="mt-12">
+<button class="w-full py-4 bg-[#dfb6b2] text-[#190019] font-['DM_Mono'] text-xs font-black uppercase tracking-widest hover:brightness-110 transition-all">
+                        Generate Paper
+                    </button>
+</div>
+</div>
+<div class="mt-auto p-8 border-t border-slate-800">
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-6 py-2 text-slate-400 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['DM_Mono'] text-xs uppercase tracking-widest">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-slate-400 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-['DM_Mono'] text-xs uppercase tracking-widest">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area (Preview Canvas) -->
+<main class="flex-1 ml-0 lg:ml-[360px] p-12 flex justify-center bg-surface-container-low min-h-screen">
+<div class="w-full max-w-[900px]">
+<!-- Paper Surface -->
+<div class="canvas-paper bg-white p-12 border border-outline-variant relative overflow-hidden">
+<!-- Paper Header Decorator -->
+<div class="absolute top-0 left-0 w-full h-1 bg-[#190019]"></div>
+<!-- Page Title -->
+<div class="mb-12 border-b-2 border-primary pb-4">
+<h1 class="font-h1 text-display-lg text-primary mb-2">Taxonomy Configuration</h1>
+<p class="font-mono-label text-on-surface-variant uppercase">Global Assessment Framework • Version 2.4.0</p>
+</div>
+<!-- Complexity Weight Section -->
+<section class="mb-16">
+<div class="bg-surface-container flex items-center gap-4 px-6 py-4 border-l-4 border-[#dfb6b2] mb-8">
+<h2 class="font-h2 text-h2 text-primary">Complexity Weights</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
+<!-- Easy -->
+<div class="space-y-4">
+<label class="font-mono-label text-primary">EASY RATIO</label>
+<div class="flex items-center gap-4">
+<input class="w-full border-b-2 border-[#190019] bg-transparent focus:border-b-4 outline-none font-mono-marks text-2xl py-1" type="text" value="30%"/>
+</div>
+<div class="difficulty-track">
+<div class="difficulty-fill bg-green-500 w-[30%]"></div>
+</div>
+<p class="text-body-sm text-on-surface-variant">Foundational knowledge and basic recall.</p>
+</div>
+<!-- Medium -->
+<div class="space-y-4">
+<label class="font-mono-label text-primary">MEDIUM RATIO</label>
+<div class="flex items-center gap-4">
+<input class="w-full border-b-2 border-[#190019] bg-transparent focus:border-b-4 outline-none font-mono-marks text-2xl py-1" type="text" value="50%"/>
+</div>
+<div class="difficulty-track">
+<div class="difficulty-fill bg-amber-500 w-[50%]"></div>
+</div>
+<p class="text-body-sm text-on-surface-variant">Application and intermediate analysis.</p>
+</div>
+<!-- Hard -->
+<div class="space-y-4">
+<label class="font-mono-label text-primary">HARD RATIO</label>
+<div class="flex items-center gap-4">
+<input class="w-full border-b-2 border-[#190019] bg-transparent focus:border-b-4 outline-none font-mono-marks text-2xl py-1" type="text" value="20%"/>
+</div>
+<div class="difficulty-track">
+<div class="difficulty-fill bg-red-600 w-[20%]"></div>
+</div>
+<p class="text-body-sm text-on-surface-variant">Complex synthesis and critical evaluation.</p>
+</div>
+</div>
+</section>
+<!-- Bloom's Taxonomy Levels Section -->
+<section>
+<div class="bg-surface-container flex items-center gap-4 px-6 py-4 border-l-4 border-[#dfb6b2] mb-8">
+<h2 class="font-h2 text-h2 text-primary">Bloom's Cognition Levels</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-4">
+<!-- level: Remember -->
+<div class="p-6 border border-outline-variant rounded-sm hover:border-primary transition-colors bg-surface-container-lowest">
+<div class="flex justify-between items-start mb-4">
+<div class="px-2 py-1 bg-blue-50 text-blue-700 text-[11px] font-bold tracking-widest uppercase rounded-sm border border-blue-200">Level 01</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="edit">edit</span>
+</div>
+<h3 class="font-h3 text-h3 text-primary mb-2">Remember</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Recall facts and basic concepts: define, duplicate, list, memorize, repeat, state.</p>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-blue-500"></span>
+<span class="font-mono-label text-xs">Primary Blue • Hex #3B82F6</span>
+</div>
+</div>
+<!-- level: Understand -->
+<div class="p-6 border border-outline-variant rounded-sm hover:border-primary transition-colors bg-surface-container-lowest">
+<div class="flex justify-between items-start mb-4">
+<div class="px-2 py-1 bg-cyan-50 text-cyan-700 text-[11px] font-bold tracking-widest uppercase rounded-sm border border-cyan-200">Level 02</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="edit">edit</span>
+</div>
+<h3 class="font-h3 text-h3 text-primary mb-2">Understand</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Explain ideas or concepts: classify, describe, discuss, explain, identify, locate, report.</p>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-cyan-500"></span>
+<span class="font-mono-label text-xs">Calm Cyan • Hex #06B6D4</span>
+</div>
+</div>
+<!-- level: Apply -->
+<div class="p-6 border border-outline-variant rounded-sm hover:border-primary transition-colors bg-surface-container-lowest">
+<div class="flex justify-between items-start mb-4">
+<div class="px-2 py-1 bg-emerald-50 text-emerald-700 text-[11px] font-bold tracking-widest uppercase rounded-sm border border-emerald-200">Level 03</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="edit">edit</span>
+</div>
+<h3 class="font-h3 text-h3 text-primary mb-2">Apply</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Use information in new situations: execute, implement, solve, use, demonstrate, interpret.</p>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+<span class="font-mono-label text-xs">Growth Emerald • Hex #10B981</span>
+</div>
+</div>
+<!-- level: Analyze -->
+<div class="p-6 border border-outline-variant rounded-sm hover:border-primary transition-colors bg-surface-container-lowest">
+<div class="flex justify-between items-start mb-4">
+<div class="px-2 py-1 bg-amber-50 text-amber-700 text-[11px] font-bold tracking-widest uppercase rounded-sm border border-amber-200">Level 04</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="edit">edit</span>
+</div>
+<h3 class="font-h3 text-h3 text-primary mb-2">Analyze</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Draw connections among ideas: differentiate, organize, relate, compare, contrast, examine.</p>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-amber-500"></span>
+<span class="font-mono-label text-xs">Logic Amber • Hex #F59E0B</span>
+</div>
+</div>
+<!-- level: Evaluate -->
+<div class="p-6 border border-outline-variant rounded-sm hover:border-primary transition-colors bg-surface-container-lowest">
+<div class="flex justify-between items-start mb-4">
+<div class="px-2 py-1 bg-orange-50 text-orange-700 text-[11px] font-bold tracking-widest uppercase rounded-sm border border-orange-200">Level 05</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="edit">edit</span>
+</div>
+<h3 class="font-h3 text-h3 text-primary mb-2">Evaluate</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Justify a stand or decision: appraise, argue, defend, judge, select, support, value, critique.</p>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-orange-500"></span>
+<span class="font-mono-label text-xs">Judgement Orange • Hex #F97316</span>
+</div>
+</div>
+<!-- level: Create -->
+<div class="p-6 border border-outline-variant rounded-sm hover:border-primary transition-colors bg-surface-container-lowest">
+<div class="flex justify-between items-start mb-4">
+<div class="px-2 py-1 bg-rose-50 text-rose-700 text-[11px] font-bold tracking-widest uppercase rounded-sm border border-rose-200">Level 06</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="edit">edit</span>
+</div>
+<h3 class="font-h3 text-h3 text-primary mb-2">Create</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Produce new or original work: design, assemble, construct, conjecture, develop, formulate.</p>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-rose-500"></span>
+<span class="font-mono-label text-xs">Genesis Rose • Hex #F43F5E</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Paper Decorator -->
+<div class="mt-20 flex justify-between items-center opacity-30">
+<div class="flex gap-2">
+<div class="w-12 h-1 bg-primary"></div>
+<div class="w-4 h-1 bg-primary"></div>
+</div>
+<span class="font-mono-label text-[10px]">INTERNAL USE ONLY • CONFIDENTIAL AI MAPPING</span>
+</div>
+</div>
+<!-- Footer Action Bar (Contextual) -->
+<div class="mt-8 flex justify-end gap-4">
+<button class="px-8 py-3 border border-primary text-primary font-mono-label hover:bg-surface-container transition-colors">Discard Changes</button>
+<button class="px-8 py-3 bg-primary text-white font-mono-label hover:opacity-90 shadow-xl">Apply Taxonomy</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating AI Pulse (Decorative) -->
+<div class="fixed bottom-8 right-8 w-16 h-16 bg-[#190019] rounded-full flex items-center justify-center text-white shadow-2xl border-4 border-[#dfb6b2]">
+<span class="material-symbols-outlined text-3xl" data-icon="bolt">bolt</span>
+</div>
+</body></html>

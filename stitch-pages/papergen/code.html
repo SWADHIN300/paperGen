@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PaperGen | AI Exam Architect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;family=DM+Serif+Display&amp;family=DM+Mono:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @media print {
+            .no-print { display: none !important; }
+            .print-area { 
+                box-shadow: none !important; 
+                margin: 0 !important; 
+                padding: 20mm !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                background: white !important;
+            }
+            body { background: white !important; }
+            .bloom-badge { display: none !important; }
+            .difficulty-tag { display: none !important; }
+            .paper-surface { border: none !important; }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #f4ecef 25%, #efe6e9 50%, #f4ecef 75%);
+            background-size: 200% 100%;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#4e444b",
+                        "on-secondary-fixed": "#260c47",
+                        "on-surface": "#1e1a1d",
+                        "on-tertiary-fixed": "#0f1d26",
+                        "inverse-primary": "#e8b8de",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#efe6e9",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#faf1f4",
+                        "on-secondary-container": "#5f4782",
+                        "tertiary-fixed": "#d5e5f0",
+                        "primary-fixed": "#ffd7f5",
+                        "surface-dim": "#e0d8db",
+                        "on-primary-container": "#a1769a",
+                        "surface-bright": "#fff7f9",
+                        "on-background": "#1e1a1d",
+                        "secondary-fixed-dim": "#d7bafe",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f7eef2",
+                        "primary": "#000000",
+                        "tertiary-container": "#0f1d26",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#5f3a5a",
+                        "on-tertiary-container": "#778690",
+                        "background": "#fff7f9",
+                        "surface": "#fff7f9",
+                        "tertiary-fixed-dim": "#b9c9d4",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#eddcff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#3a4952",
+                        "surface-variant": "#e9e0e3",
+                        "primary-fixed-dim": "#e8b8de",
+                        "secondary": "#6c538f",
+                        "on-error-container": "#93000a",
+                        "outline": "#7f747b",
+                        "surface-container": "#f4ecef",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#d1c3cb",
+                        "on-secondary-fixed-variant": "#533b75",
+                        "surface-tint": "#795273",
+                        "on-primary-fixed": "#2f0f2d",
+                        "secondary-container": "#d7bafe",
+                        "surface-container-highest": "#e9e0e3",
+                        "inverse-surface": "#332f32",
+                        "tertiary": "#000000",
+                        "primary-container": "#2f0f2d"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "sidebar_width": "360px",
+                        "max_content_width": "1200px",
+                        "gutter": "24px",
+                        "base": "8px",
+                    },
+                    fontFamily: {
+                        "h3": ["DM Sans"],
+                        "mono-marks": ["DM Mono"],
+                        "h1": ["DM Serif Display"],
+                        "h2": ["DM Serif Display"],
+                        "body-sm": ["DM Sans"],
+                        "display-lg": ["DM Serif Display"],
+                        "mono-label": ["DM Mono"],
+                        "body-rt": ["DM Sans"]
+                    },
+                    fontSize: {
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "mono-marks": ["15px", {"lineHeight": "1.0", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                        "mono-label": ["13px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "body-rt": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface font-body-rt text-on-surface antialiased overflow-hidden">
+<!-- Top Navigation (Shared Component) -->
+<header class="flex justify-between items-center w-full px-6 py-4 h-16 sticky top-0 z-50 bg-[#fdfbf7] dark:bg-slate-950 border-b border-[#dfb6b2] no-print">
+<div class="flex items-center gap-4">
+<span class="font-['DM_Serif_Display'] text-2xl font-black text-[#190019] dark:text-white">PaperGen</span>
+<nav class="hidden md:flex gap-6 ml-8">
+<a class="text-[#190019] font-bold border-b-2 border-[#190019] font-['DM_Sans'] text-sm tracking-tight" href="#">Sections</a>
+<a class="text-slate-500 hover:text-[#190019] font-['DM_Sans'] text-sm tracking-tight transition-colors" href="#">Syllabus</a>
+<a class="text-slate-500 hover:text-[#190019] font-['DM_Sans'] text-sm tracking-tight transition-colors" href="#">Taxonomy</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-full" data-icon="print">print</button>
+<button class="material-symbols-outlined p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-full" data-icon="content_copy">content_copy</button>
+<button class="material-symbols-outlined p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-full" data-icon="share">share</button>
+<button class="bg-[#190019] text-white px-5 py-2 rounded-lg font-h3 text-sm flex items-center gap-2 hover:opacity-80 transition-opacity">
+                Export PDF
+            </button>
+</div>
+</header>
+<main class="flex h-[calc(100vh-64px)] overflow-hidden">
+<!-- Sidebar Configuration (Shared Component Logic Applied) -->
+<aside class="hidden lg:flex flex-col h-full w-[360px] fixed left-0 top-16 z-40 overflow-y-auto bg-[#190019] border-r-4 border-[#dfb6b2] shadow-2xl no-print">
+<div class="p-6">
+<div class="mb-8">
+<h2 class="font-h1 text-white leading-tight">Configuration</h2>
+<p class="font-mono-label text-[#dfb6b2] uppercase tracking-widest mt-1">AI Framework v2.4</p>
+</div>
+<div class="space-y-6">
+<!-- Security -->
+<div class="space-y-2">
+<label class="font-mono-label text-slate-400 uppercase">Access Security</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-500 text-sm" data-icon="lock">lock</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-[#2d0a2d] border-b border-[#dfb6b2] text-white focus:outline-none focus:ring-0 focus:border-white transition-all font-mono-label" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Institution -->
+<div class="space-y-2">
+<label class="font-mono-label text-slate-400 uppercase">University Name</label>
+<input class="w-full px-4 py-2.5 bg-[#2d0a2d] border-b border-[#dfb6b2] text-white focus:outline-none focus:ring-0 focus:border-white transition-all font-mono-label" placeholder="Global Institute of Technology" type="text"/>
+</div>
+<!-- Exam Metadata -->
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-mono-label text-slate-400 uppercase">Subject</label>
+<select class="w-full bg-[#2d0a2d] text-white border-b border-[#dfb6b2] py-2.5 px-3 font-mono-label appearance-none">
+<option>CSE</option>
+<option>MECH</option>
+<option>EE</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-mono-label text-slate-400 uppercase">Exam Type</label>
+<select class="w-full bg-[#2d0a2d] text-white border-b border-[#dfb6b2] py-2.5 px-3 font-mono-label appearance-none">
+<option>End Sem</option>
+<option>Mid Sem</option>
+</select>
+</div>
+</div>
+<!-- Marks Breakdown -->
+<div class="space-y-4 pt-4 border-t border-slate-800">
+<div class="flex justify-between items-center">
+<label class="font-mono-label text-white uppercase">Section Structure</label>
+<span class="px-2 py-1 bg-green-900/50 text-green-400 text-[10px] font-bold rounded uppercase">Total Marks Match</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-[#2d0a2d] p-3 rounded">
+<span class="block font-mono-label text-slate-400 text-[10px] mb-1">SECTION A (1M)</span>
+<input class="w-full bg-transparent border-none p-0 text-white font-h3 focus:ring-0" type="number" value="10"/>
+</div>
+<div class="bg-[#2d0a2d] p-3 rounded">
+<span class="block font-mono-label text-slate-400 text-[10px] mb-1">SECTION B (5M)</span>
+<input class="w-full bg-transparent border-none p-0 text-white font-h3 focus:ring-0" type="number" value="4"/>
+</div>
+</div>
+</div>
+<!-- Taxonomy Toggles -->
+<div class="space-y-3 pt-4">
+<label class="font-mono-label text-white uppercase">Bloom's Bloom Level</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 bg-[#dfb6b2] text-[#190019] font-mono-label rounded-sm text-[11px]">Remember</button>
+<button class="px-3 py-1.5 bg-[#2d0a2d] text-slate-400 font-mono-label rounded-sm text-[11px] border border-slate-700">Understand</button>
+<button class="px-3 py-1.5 bg-[#dfb6b2] text-[#190019] font-mono-label rounded-sm text-[11px]">Apply</button>
+<button class="px-3 py-1.5 bg-[#2d0a2d] text-slate-400 font-mono-label rounded-sm text-[11px] border border-slate-700">Analyze</button>
+<button class="px-3 py-1.5 bg-[#dfb6b2] text-[#190019] font-mono-label rounded-sm text-[11px]">Evaluate</button>
+</div>
+</div>
+<!-- Difficulty Mix -->
+<div class="space-y-4 pt-4 border-t border-slate-800">
+<label class="font-mono-label text-white uppercase">Complexity Ratio</label>
+<div class="space-y-3">
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono-label text-slate-400">
+<span>EASY</span>
+<span>40%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-green-500 w-[40%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono-label text-slate-400">
+<span>MEDIUM</span>
+<span>35%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-amber-500 w-[35%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono-label text-slate-400">
+<span>HARD</span>
+<span>25%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-red-500 w-[25%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full mt-6 py-4 bg-[#dfb6b2] text-[#190019] font-h3 text-base uppercase tracking-widest hover:brightness-110 active:scale-[0.98] transition-all">
+                        Generate Paper
+                    </button>
+</div>
+<!-- Footer Nav (Shared Component) -->
+<nav class="mt-12 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-2 py-4 text-slate-400 hover:text-white font-['DM_Mono'] text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span> Settings
+                    </a>
+<a class="flex items-center gap-3 px-2 py-4 text-slate-400 hover:text-white font-['DM_Mono'] text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span> Support
+                    </a>
+</nav>
+</div>
+</aside>
+<!-- Right Preview Area -->
+<section class="flex-1 lg:ml-[360px] overflow-y-auto bg-surface-container-low p-8 scroll-smooth no-scrollbar">
+<!-- Sticky Preview Toolbar -->
+<div class="max-w-[800px] mx-auto mb-6 flex justify-between items-center no-print">
+<div class="flex gap-2">
+<button class="px-4 py-2 text-on-surface-variant font-mono-label flex items-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="history">history</span> Drafts
+                    </button>
+</div>
+<div class="flex gap-4">
+<button class="px-4 py-2 text-secondary font-mono-label border border-outline-variant hover:bg-surface-container-high transition-all">
+                        Edit Manual
+                    </button>
+<button class="px-6 py-2 bg-on-surface text-white font-mono-label flex items-center gap-2 shadow-lg hover:opacity-90 transition-opacity" onclick="window.print()">
+<span class="material-symbols-outlined text-base" data-icon="print">print</span> Final Print
+                    </button>
+</div>
+</div>
+<!-- Paper Surface -->
+<article class="print-area paper-surface max-w-[800px] mx-auto bg-white min-h-[1123px] shadow-[0_0_50px_rgba(25,0,25,0.05)] p-[60px] font-['Times_New_Roman',serif]">
+<!-- Shimmer Loading Overlay (Demonstration) -->
+<div class="hidden absolute inset-0 bg-white/80 z-10 p-[60px] flex flex-col gap-8 pointer-events-none">
+<div class="h-10 w-3/4 shimmer mx-auto rounded-sm animate-pulse"></div>
+<div class="grid grid-cols-2 gap-4">
+<div class="h-6 w-1/2 shimmer rounded-sm"></div>
+<div class="h-6 w-1/2 shimmer rounded-sm"></div>
+</div>
+</div>
+<div class="text-center space-y-4 border-b-2 border-primary-container/10 pb-8">
+<h1 class="font-h1 text-4xl text-[#190019]">Global Institute of Technology</h1>
+<p class="font-h3 text-xl tracking-tight text-on-surface-variant">Department of Computer Science &amp; Engineering</p>
+<h2 class="font-mono-label text-sm uppercase tracking-widest bg-surface-container px-4 py-1 inline-block">End Semester Examination - Autumn 2024</h2>
+</div>
+<div class="grid grid-cols-2 gap-y-3 gap-x-12 mt-8 font-mono-label text-[13px] border-b-2 border-primary-container/10 pb-6">
+<div class="flex justify-between border-b border-dashed border-outline-variant pb-1">
+<span class="text-on-surface-variant">Subject:</span>
+<span class="font-bold text-on-surface">Data Structures &amp; Algorithms</span>
+</div>
+<div class="flex justify-between border-b border-dashed border-outline-variant pb-1">
+<span class="text-on-surface-variant">Max Marks:</span>
+<span class="font-bold text-on-surface">100 Marks</span>
+</div>
+<div class="flex justify-between border-b border-dashed border-outline-variant pb-1">
+<span class="text-on-surface-variant">Sub Code:</span>
+<span class="font-bold text-on-surface">CSE-DSA-402</span>
+</div>
+<div class="flex justify-between border-b border-dashed border-outline-variant pb-1">
+<span class="text-on-surface-variant">Duration:</span>
+<span class="font-bold text-on-surface">03 Hours 00 Mins</span>
+</div>
+</div>
+<div class="mt-6 italic text-[14px] leading-relaxed text-on-surface-variant">
+<p><strong>Instructions:</strong> Answer all questions from Section A and B. Choose any three from Section C. Diagrams must be drawn with pencils where necessary. Marks are indicated in the right margin.</p>
+</div>
+<!-- Section A -->
+<div class="mt-10">
+<div class="flex items-center gap-4 bg-surface-container-low border-l-4 border-[#dfb6b2] px-4 py-2 mb-6">
+<h3 class="font-h2 text-xl text-[#190019]">Section A</h3>
+<span class="text-xs font-mono-label text-on-surface-variant">(Objective Type - 10 x 1 = 10 Marks)</span>
+</div>
+<div class="space-y-8">
+<div class="relative group">
+<div class="flex justify-between items-start gap-4">
+<p class="text-lg leading-relaxed"><span class="font-bold mr-3">1.</span>Explain why an array is considered a static data structure and discuss the overhead involved in resizing it dynamically during runtime.</p>
+<span class="font-mono-marks text-primary shrink-0">[2]</span>
+</div>
+<div class="mt-3 flex gap-2 no-print">
+<span class="bloom-badge px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded-sm border border-outline-variant/30">REMEMBER</span>
+<span class="difficulty-tag px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-sm">EASY</span>
+</div>
+</div>
+<div class="relative group">
+<div class="flex justify-between items-start gap-4">
+<p class="text-lg leading-relaxed"><span class="font-bold mr-3">2.</span>Differentiate between internal and external fragmentation in memory management. How does paging mitigate these issues?</p>
+<span class="font-mono-marks text-primary shrink-0">[2]</span>
+</div>
+<div class="mt-3 flex gap-2 no-print">
+<span class="bloom-badge px-2 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-sm border border-outline-variant/30">UNDERSTAND</span>
+<span class="difficulty-tag px-2 py-0.5 bg-amber-100 text-amber-700 text-[10px] font-bold rounded-sm">MEDIUM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section B -->
+<div class="mt-12">
+<div class="flex items-center gap-4 bg-surface-container-low border-l-4 border-[#dfb6b2] px-4 py-2 mb-6">
+<h3 class="font-h2 text-xl text-[#190019]">Section B</h3>
+<span class="text-xs font-mono-label text-on-surface-variant">(Short Answer Type - 4 x 5 = 20 Marks)</span>
+</div>
+<div class="space-y-10">
+<div class="relative group">
+<div class="flex justify-between items-start gap-4">
+<p class="text-lg leading-relaxed"><span class="font-bold mr-3">3.</span><strong>Real-world Application:</strong> In a modern social media notification system handling 100k events/sec, justify the use of a Priority Queue over a standard FIFO Queue. Sketch the underlying Heap structure.</p>
+<span class="font-mono-marks text-primary shrink-0">[5]</span>
+</div>
+<div class="mt-3 flex gap-2 no-print">
+<span class="bloom-badge px-2 py-0.5 bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold rounded-sm border border-outline-variant/30">APPLY</span>
+<span class="difficulty-tag px-2 py-0.5 bg-red-100 text-red-700 text-[10px] font-bold rounded-sm">HARD</span>
+</div>
+</div>
+<div class="relative group">
+<div class="flex justify-between items-start gap-4">
+<p class="text-lg leading-relaxed"><span class="font-bold mr-3">4.</span>Compare and contrast Kruskal's and Prim's algorithms for finding the Minimum Spanning Tree. Under what graph density conditions would Kruskal's be preferred?</p>
+<span class="font-mono-marks text-primary shrink-0">[5]</span>
+</div>
+<div class="mt-3 flex gap-2 no-print">
+<span class="bloom-badge px-2 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-sm border border-outline-variant/30">ANALYZE</span>
+<span class="difficulty-tag px-2 py-0.5 bg-amber-100 text-amber-700 text-[10px] font-bold rounded-sm">MEDIUM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section C -->
+<div class="mt-24 text-center">
+<p class="font-mono-label text-xs uppercase tracking-widest text-on-surface-variant opacity-30">*** End of Question Paper - (Page 1 of 1) ***</p>
+</div>
+</article>
+<!-- Decorative Visual for Empty State/Sidebar -->
+<div class="max-w-[800px] mx-auto mt-12 no-print">
+<div class="grid grid-cols-3 gap-6 opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
+<div class="h-32 bg-surface-container rounded-xl overflow-hidden border border-outline-variant">
+<img alt="" class="w-full h-full object-cover" data-alt="A macro close-up of high-quality cream-textured paper with subtle fiber details. The lighting is soft and directional, highlighting the professional academic aesthetic. The atmosphere is quiet and focused, suggesting an environment of scholarly research and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo_zR6qYMOxO0o5PZ3Ll_It1ss1YNlCMdvYmG-MnJ7h48IjnKBZVmf2ww3Z5d1uvnzUWiL2dkdPBLBFwkh-3aH0eISE_gmQtUcWziugVSOXFjqT8N8QlbKJ5UeH97D5RJ2IytEDfXT05efHadM8c_fcGmHS0PvF6cNLBTXfqqNfPMp84hHx63wuyRGWqo-aQpqXyc8PU5BE1LzQq26NRrf_YfZL1lgdL-7311vVOpRMxZgWb5iCEPd-8dX-2_tAqPOZqDtwgO3Y0w"/>
+</div>
+<div class="h-32 bg-surface-container rounded-xl overflow-hidden border border-outline-variant">
+<img alt="" class="w-full h-full object-cover" data-alt="Abstract visualization of complex neural network nodes interconnected by fine glowing lines. The color palette consists of deep plums and copper tones against a dark background, representing the powerful AI backend of the application. The mood is sophisticated and technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAOzpEKfTv_b2jiQgK6P3zucnP5j_adnl8FhQcQm27QggoTf_IKZgQ6k58B6Gium2-cVqz3-MuLG4I8q2L1AUXfpcc8-nR3m5aLqBBdGyijhtpgu-BKSdxX7I1RIR59PKASVGe_aUR8See76eyjMuenNPQ-UJUBe-MIE-ohqQt8_Df8wYypMnydKuJ-ylMiNCiuqBMcjrhaEiqrimfgpCDgOL6XgwgCEjNg7q92f5_tiywXbksjg9LcXT-0SXYr10Pvlcw3cTtxOg"/>
+</div>
+<div class="h-32 bg-surface-container rounded-xl overflow-hidden border border-outline-variant">
+<img alt="" class="w-full h-full object-cover" data-alt="A minimalist architectural shot of a university hallway with sharp geometric lines and soft morning light. The scene is bright and airy, using a palette of off-white and warm wood tones. It evokes a sense of organized academic excellence and institutional prestige." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjFXIJP7UMDMV8W45wrKSs8oz4sX4SQCxMSq3b1c0KeTnscZlNE4ArucBN2ifQYrawSk1StjENUJr18Lm1Xo6FsbfzLGcmg5nZ3UBpeYN5NGL9GOpsGcLwnWKWY_2itmLaLJoMMdRk3-zhE32nB27WpuVWUgRHRFc_49A3AP-O6Xj35FeTeesv20HYTP-o1NrLqC11o7Hz4zpsVDgSiQVtvpSNJK2rLYRZ-n-QBOt7ZOV0McxkZWQZt0xvPLTCigp7i6XO14ZLUZA"/>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Mobile Bottom Nav (Shared Component) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-[#dfb6b2] flex justify-around items-center z-50 no-print">
+<button class="flex flex-col items-center gap-1 text-[#190019]">
+<span class="material-symbols-outlined" data-icon="segment">segment</span>
+<span class="text-[10px] font-mono-label">Sections</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-[10px] font-mono-label">Syllabus</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-[10px] font-mono-label">Taxonomy</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-mono-label">Config</span>
+</button>
+</nav>
+</body></html>

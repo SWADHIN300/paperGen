@@ -1,0 +1,139 @@
+/* TaxonomyPage.css */
+
+.taxonomy-page {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--surface-container-low);
+  padding: 48px;
+  min-height: calc(100vh - var(--header-height));
+}
+
+.taxonomy-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Paper */
+.taxonomy-paper {
+  padding: 48px;
+  border: 1px solid var(--outline-variant);
+  position: relative;
+  overflow: hidden;
+  min-height: auto;
+}
+
+.taxonomy-paper__top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--sidebar-bg);
+}
+
+.taxonomy-paper__title-area {
+  margin-bottom: 48px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--primary);
+}
+
+/* Section */
+.taxonomy-section {
+  margin-bottom: 64px;
+}
+
+/* Complexity Weights */
+.taxonomy-weights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: 0 16px;
+  margin-top: 8px;
+}
+
+.taxonomy-weight {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Bloom's Grid */
+.taxonomy-bloom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  padding: 0 16px;
+  margin-top: 8px;
+}
+
+/* Bloom Card */
+.bloom-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.bloom-card__level-badge {
+  padding: 4px 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius-sm);
+}
+
+.bloom-card__color-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bloom-card__color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Bottom Decorator */
+.taxonomy-paper__bottom-deco {
+  margin-top: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0.3;
+}
+
+.taxonomy-paper__bottom-bars {
+  display: flex;
+  gap: 8px;
+}
+
+/* Action Buttons */
+.taxonomy-actions {
+  margin-top: 32px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .taxonomy-page {
+    padding: 24px;
+  }
+
+  .taxonomy-paper {
+    padding: 24px;
+  }
+
+  .taxonomy-weights {
+    grid-template-columns: 1fr;
+  }
+
+  .taxonomy-bloom-grid {
+    grid-template-columns: 1fr;
+  }
+}

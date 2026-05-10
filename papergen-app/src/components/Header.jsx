@@ -34,7 +34,7 @@ export default function Header({ activePage, onNavigate, onToggleSidebar }) {
         <button className="header__icon-btn" title="Share">
           <span className="material-symbols-outlined">share</span>
         </button>
-        <button className="header__export-btn">
+        <button className="header__export-btn" onClick={() => window.print()}>
           Export PDF
         </button>
       </div>

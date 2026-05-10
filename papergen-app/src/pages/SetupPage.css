@@ -294,14 +294,24 @@
 }
 
 .setup-toolbar__btn--primary {
-  background: var(--on-surface);
+  background: linear-gradient(135deg, var(--terracotta), var(--sidebar-bg));
   color: white;
-  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 16px rgba(223, 182, 178, 0.3);
   padding: 8px 24px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
 }
 
 .setup-toolbar__btn--primary:hover {
-  opacity: 0.9;
+  box-shadow: 0 6px 24px rgba(223, 182, 178, 0.45);
+  transform: translateY(-1px);
+}
+
+.setup-toolbar__btn--primary:active,
+.setup-toolbar__btn--primary:focus {
+  background: linear-gradient(135deg, var(--terracotta), var(--sidebar-bg));
+  color: white;
+  outline: none;
 }
 
 /* Paper */

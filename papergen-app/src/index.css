@@ -436,7 +436,7 @@ body {
 .header__export-btn {
   margin-left: 8px;
   padding: 8px 20px;
-  background: var(--sidebar-bg);
+  background: linear-gradient(135deg, var(--terracotta), var(--sidebar-bg));
   color: white;
   border: none;
   border-radius: var(--radius-lg);
@@ -447,11 +447,13 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  transition: opacity 0.2s;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(223, 182, 178, 0.25);
 }
 
 .header__export-btn:hover {
-  opacity: 0.85;
+  box-shadow: 0 6px 20px rgba(223, 182, 178, 0.4);
+  transform: translateY(-1px);
 }
 
 /* ---------- Main Content ---------- */

@@ -2,13 +2,14 @@ const pageTabs = [
   { id: 'setup', label: 'Setup' },
   { id: 'syllabus', label: 'Syllabus' },
   { id: 'taxonomy', label: 'Taxonomy' },
+  { id: 'sections', label: 'Sections' },
 ];
 
 export default function Header({ activePage, onNavigate, onToggleSidebar }) {
   return (
     <header className="header no-print" style={{ paddingLeft: 72 }}>
       <div style={{ display: 'flex', alignItems: 'center' }}>
-        <span className="header__brand">PaperGen</span>
+        <span className="header__brand" onClick={() => onNavigate('setup')} style={{ cursor: 'pointer' }}>PaperGen</span>
 
         <nav className="header__nav">
           {pageTabs.map((tab) => (

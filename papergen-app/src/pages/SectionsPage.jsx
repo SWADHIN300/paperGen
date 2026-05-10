@@ -153,7 +153,7 @@ export default function SectionsPage() {
       <article className="paper sections-paper">
         {/* Header */}
         <div className="sections-paper__header">
-          <h1 className="sections-paper__uni">Global Institute of Technology</h1>
+          <h1 className="sections-paper__uni">NIST University</h1>
           <p className="sections-paper__dept">Department of Computer Science &amp; Engineering</p>
           <span className="sections-paper__exam-tag">End Semester Examination — Autumn 2024</span>
         </div>
